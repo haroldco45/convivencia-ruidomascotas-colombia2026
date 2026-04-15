@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convivencia Ciudadana — Ruido & Mascotas · Vol. 8</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --teal:     #0D9488;
+  --teal-v:   #14B8A6;
+  --teal-s:   #99F6E4;
+  --coral:    #F97316;
+  --coral-v:  #FB923C;
+  --lila:     #7C3AED;
+  --fondo:    #080B0B;
+  --fondo-m:  #0E1515;
+  --fondo-c:  #141E1E;
+  --fondo-t:  #1A2828;
+  --text:     #CBD5D5;
+  --gris:     #64817F;
+  --verde:    #16A34A;
+  --rojo:     #DC2626;
+  --amarillo: #CA8A04;
+  --border:   rgba(13,148,136,.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Lexend', sans-serif;
+  background: var(--fondo);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(155deg, #050A0A 0%, #0A1515 45%, #080C08 100%);
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid rgba(13,148,136,.25);
+}
+.hbg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 85% 40%, rgba(13,148,136,.1) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 70%, rgba(249,115,22,.07) 0%, transparent 50%);
+}
+.header-inner {
+  position: relative; z-index: 2;
+  max-width: 940px; margin: 0 auto;
+  padding: 30px 20px 24px;
+}
+.vol-tag {
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--teal-v);
+  margin-bottom: 12px; display: block;
+}
+header h1 {
+  font-family: 'Libre Baskerville', serif;
+  font-size: clamp(26px, 5vw, 48px);
+  font-weight: 700; line-height: 1.05; color: #fff; margin-bottom: 8px;
+}
+header h1 em { font-style: italic; color: var(--teal-v); }
+.header-desc { font-size: 13px; color: var(--gris); line-height: 1.6; max-width: 520px; margin-bottom: 16px; }
+.temas-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.tema-chip {
+  display: flex; align-items: center; gap: 8px;
+  border-radius: 10px; padding: 8px 14px; font-size: 12.5px; font-weight: 600;
+}
+.chip-ruido { background: rgba(249,115,22,.1); border: 1px solid rgba(249,115,22,.3); color: var(--coral-v); }
+.chip-mascota { background: rgba(13,148,136,.1); border: 1px solid rgba(13,148,136,.3); color: var(--teal-v); }
+.reloj-bar {
+  background: rgba(0,0,0,.45); border-top: 1px solid rgba(255,255,255,.04);
+  padding: 9px 20px; display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--gris);
+  max-width: 940px; margin: 0 auto;
+}
+.rdot { width: 7px; height: 7px; border-radius: 50%;
+  background: var(--teal-v); animation: blink 1.2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+/* ===== TABS ===== */
+.nav-wrap {
+  background: var(--fondo-m);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  position: sticky; top: 0; z-index: 100;
+}
+nav {
+  max-width: 940px; margin: 0 auto;
+  display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 10px;
+}
+nav::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none; background: none; border: none;
+  color: var(--gris); font-family: 'Lexend', sans-serif;
+  font-size: 12.5px; font-weight: 500;
+  padding: 13px 15px; cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .2s; white-space: nowrap;
+}
+.tab:hover { color: var(--teal-v); }
+.tab.active { color: var(--teal-v); border-bottom-color: var(--teal-v); }
+.tab.ruido-tab:hover, .tab.ruido-tab.active { color: var(--coral-v); border-bottom-color: var(--coral-v); }
+
+/* ===== MAIN ===== */
+main { max-width: 940px; margin: 0 auto; padding: 24px 16px 70px; }
+
+/* ===== PANELS ===== */
+.panel { display: none; animation: rise .3s ease both; }
+.panel.active { display: block; }
+@keyframes rise { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* SECTION DIVIDER */
+.sdiv {
+  display: flex; align-items: center; gap: 14px;
+  margin: 20px 0 14px;
+}
+.sdiv-line { flex: 1; height: 1px; }
+.sdiv-line.coral { background: linear-gradient(90deg, rgba(249,115,22,.5), transparent); }
+.sdiv-line.teal  { background: linear-gradient(90deg, rgba(13,148,136,.5), transparent); }
+.sdiv-line.r { flex-direction: row-reverse; background: linear-gradient(90deg, transparent, rgba(249,115,22,.5)); }
+.sdiv-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+}
+.sdiv-label.coral { background: rgba(249,115,22,.12); color: var(--coral-v); }
+.sdiv-label.teal  { background: rgba(13,148,136,.12); color: var(--teal-v); }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--fondo-m);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 14px; padding: 20px 18px;
+  margin-bottom: 12px; transition: border-color .2s;
+}
+.card.ruido:hover { border-color: rgba(249,115,22,.25); }
+.card.mascota:hover { border-color: rgba(13,148,136,.25); }
+.card-title {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 16px; font-weight: 700; color: #fff;
+  margin-bottom: 10px; display: flex; align-items: center; gap: 10px;
+}
+.ibox-r { width: 36px; height: 36px; border-radius: 9px; background: rgba(249,115,22,.12); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.ibox-t { width: 36px; height: 36px; border-radius: 9px; background: rgba(13,148,136,.12); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.card p, .card li { font-size: 13.5px; line-height: 1.68; color: var(--gris); margin-bottom: 5px; }
+.card ul { padding-left: 18px; }
+.card strong { color: var(--text); }
+
+/* HIGHLIGHTS */
+.hl { border-radius: 9px; padding: 12px 15px; margin: 10px 0; font-size: 13px; line-height: 1.65; }
+.hl-c  { background: rgba(249,115,22,.09); border-left: 3px solid var(--coral);   color: #fff; }
+.hl-t  { background: rgba(13,148,136,.09); border-left: 3px solid var(--teal-v);  color: #fff; }
+.hl-v  { background: rgba(22,163,74,.09);  border-left: 3px solid var(--verde);   color: #fff; }
+.hl-r  { background: rgba(220,38,38,.09);  border-left: 3px solid var(--rojo);    color: #fff; }
+.hl-am { background: rgba(202,138,4,.09);  border-left: 3px solid var(--amarillo);color: #fff; }
+
+/* GRID */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+@media(max-width:580px){ .grid2{grid-template-columns:1fr} .grid3{grid-template-columns:1fr 1fr} }
+@media(max-width:360px){ .grid3{grid-template-columns:1fr} }
+
+.stat-card {
+  background: var(--fondo-m); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px; padding: 16px 14px; text-align: center;
+}
+.snum-r { font-family: 'Libre Baskerville', serif; font-size: 30px; font-weight: 700; color: var(--coral-v); line-height: 1; margin-bottom: 4px; }
+.snum-t { font-family: 'Libre Baskerville', serif; font-size: 30px; font-weight: 700; color: var(--teal-v);  line-height: 1; margin-bottom: 4px; }
+.slabel { font-size: 11.5px; color: var(--gris); font-weight: 400; line-height: 1.4; }
+
+/* PASOS */
+.paso {
+  display: flex; gap: 14px;
+  background: var(--fondo-m); border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px; padding: 16px; margin-bottom: 10px;
+  transition: border-color .2s;
+}
+.paso.ruido:hover { border-color: rgba(249,115,22,.25); }
+.paso.mascota:hover { border-color: rgba(13,148,136,.25); }
+.pnum-r { width: 32px; height: 32px; border-radius: 8px; background: var(--coral); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.pnum-t { width: 32px; height: 32px; border-radius: 8px; background: var(--teal);  color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.pcont h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.pcont p  { font-size: 13px; color: var(--gris); line-height: 1.55; }
+
+/* TABLA */
+.tabla { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+.tabla.r th { background: rgba(249,115,22,.1); color: var(--coral-v); }
+.tabla.t th { background: rgba(13,148,136,.1);  color: var(--teal-s);  }
+.tabla th { font-weight: 700; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 9px 13px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.08); }
+.tabla td { padding: 9px 13px; border-bottom: 1px solid rgba(255,255,255,.04); color: var(--gris); }
+.tabla.r tr:hover td { background: rgba(249,115,22,.03); }
+.tabla.t tr:hover td { background: rgba(13,148,136,.03); }
+.tabla strong { color: var(--text); }
+
+/* ACCORDION */
+.acc { margin-bottom: 8px; }
+.acc-head {
+  width: 100%; background: var(--fondo-m);
+  border: 1px solid rgba(255,255,255,.07); border-radius: 9px;
+  color: #fff; font-family: 'Lexend', sans-serif;
+  font-size: 13.5px; font-weight: 600;
+  text-align: left; padding: 13px 16px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: border-color .2s;
+}
+.acc-head.r:hover, .acc-head.r.open { border-color: rgba(249,115,22,.35); }
+.acc-head.t:hover, .acc-head.t.open { border-color: rgba(13,148,136,.35); }
+.acc-head.r.open { color: var(--coral-v); }
+.acc-head.t.open { color: var(--teal-s);  }
+.arr-r { transition: transform .3s; font-size: 11px; color: var(--coral-v); }
+.arr-t { transition: transform .3s; font-size: 11px; color: var(--teal-v);  }
+.acc-head.open .arr-r, .acc-head.open .arr-t { transform: rotate(180deg); }
+.acc-body {
+  display: none;
+  border-top: none; border-radius: 0 0 9px 9px;
+  padding: 14px 16px; font-size: 13px; color: var(--gris); line-height: 1.68;
+}
+.acc-body.r { background: rgba(249,115,22,.04); border: 1px solid rgba(249,115,22,.15); }
+.acc-body.t { background: rgba(13,148,136,.04); border: 1px solid rgba(13,148,136,.15); }
+.acc-body p { margin-bottom: 8px; }
+.acc-body ul { padding-left: 18px; }
+.acc-body li { margin-bottom: 4px; }
+.acc-body strong { color: var(--text); }
+
+/* DISCLAIMER */
+.disclaimer {
+  background: rgba(13,148,136,.05); border: 1px solid rgba(13,148,136,.15);
+  border-radius: 10px; padding: 12px 15px;
+  font-size: 12px; color: var(--gris); line-height: 1.6; margin-top: 18px;
+}
+.disclaimer strong { color: var(--teal-v); }
+
+/* FOOTER */
+footer {
+  text-align: center; padding: 20px 16px 30px;
+  font-size: 11px; color: #162020;
+  border-top: 1px solid rgba(255,255,255,.04);
+  max-width: 940px; margin: 0 auto;
+}
+footer span { color: var(--teal-v); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hbg"></div>
+  <div class="header-inner">
+    <span class="vol-tag">📚 Biblioteca Legal Colombia · Vol. 8</span>
+    <h1>Convivencia<br><em>Ciudadana</em></h1>
+    <p class="header-desc">Dos problemas que afectan a millones de colombianos cada día. Conoce qué dice la ley, cómo defenderte y qué sanciones aplican.</p>
+    <div class="temas-chips">
+      <div class="tema-chip chip-ruido">🔊 Ruido de vecinos — Ley 1801/2016 · Ley 2450/2025</div>
+      <div class="tema-chip chip-mascota">🐾 Mascotas en espacio público — Ley 1801/2016 · Ley 2054/2020</div>
+    </div>
+    <div class="reloj-bar" style="padding:0;margin-top:8px;background:none;border:none;">
+      <div class="rdot"></div>
+      <span id="reloj-txt">Cargando…</span>
+    </div>
+  </div>
+  <div style="height:10px;background:linear-gradient(90deg,var(--coral) 0%,var(--teal-v) 100%);opacity:.4;"></div>
+</header>
+
+<!-- TABS -->
+<div class="nav-wrap">
+  <nav>
+    <button class="tab active" onclick="showTab('inicio',this)">🏠 Resumen</button>
+    <button class="tab ruido-tab" onclick="showTab('ruido-ley',this)">🔊 Ruido — La Ley</button>
+    <button class="tab ruido-tab" onclick="showTab('ruido-pasos',this)">📋 ¿Qué hacer?</button>
+    <button class="tab" onclick="showTab('mascota-ley',this)">🐾 Mascotas — La Ley</button>
+    <button class="tab" onclick="showTab('mascota-pasos',this)">📋 ¿Cómo denunciar?</button>
+    <button class="tab" onclick="showTab('faq',this)">❓ Preguntas</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ======= RESUMEN ======= -->
+  <div class="panel active" id="panel-inicio">
+
+    <!-- RUIDO -->
+    <div class="sdiv">
+      <div class="sdiv-line coral"></div>
+      <div class="sdiv-label coral">🔊 Tema 1: Ruido de Vecinos</div>
+      <div class="sdiv-line r coral"></div>
+    </div>
+
+    <div class="grid3">
+      <div class="stat-card"><div class="snum-r">~$583K</div><div class="slabel">Multa tipo 3 por ruido (10 SMDLV 2026)</div></div>
+      <div class="stat-card"><div class="snum-r">9pm</div><div class="slabel">Inicio del horario nocturno (mayor restricción)</div></div>
+      <div class="stat-card"><div class="snum-r">3</div><div class="slabel">Leyes que te protegen del ruido excesivo</div></div>
+    </div>
+
+    <div class="card ruido">
+      <div class="card-title"><div class="ibox-r">🔊</div>¿Qué leyes me protegen del ruido?</div>
+      <p>Colombia tiene un marco legal sólido contra el ruido excesivo de vecinos:</p>
+      <div class="grid2" style="margin-top:10px;">
+        <div class="hl hl-c"><strong>Ley 1801 de 2016</strong> — Código Nacional de Policía y Convivencia. Art. 33: prohíbe perturbar la tranquilidad con ruidos, fiestas o reuniones que afecten el vecindario.</div>
+        <div class="hl hl-c"><strong>Ley 2450 de 2025</strong> — Ley Antiruido. Establece límites en decibeles por zona y horario, autoriza mediciones en tiempo real y multas inmediatas.</div>
+      </div>
+      <div class="hl hl-am"><strong>Ley 675 de 2001</strong> — Propiedad Horizontal. Si vives en conjunto o edificio, la administración también puede sancionar al infractor con hasta 2 veces la cuota de administración.</div>
+    </div>
+
+    <!-- MASCOTAS -->
+    <div class="sdiv" style="margin-top:24px;">
+      <div class="sdiv-line teal"></div>
+      <div class="sdiv-label teal">🐾 Tema 2: Mascotas en Espacio Público</div>
+      <div class="sdiv-line r teal" style="background:linear-gradient(90deg,transparent,rgba(13,148,136,.5))"></div>
+    </div>
+
+    <div class="grid3">
+      <div class="stat-card"><div class="snum-t">~$233K</div><div class="slabel">Multa por no recoger excrementos (4 SMDLV 2026)</div></div>
+      <div class="stat-card"><div class="snum-t">Art.124</div><div class="slabel">Ley 1801: obliga a recoger excrementos siempre</div></div>
+      <div class="stat-card"><div class="snum-t">123</div><div class="slabel">Línea de Policía para denunciar ambos casos</div></div>
+    </div>
+
+    <div class="card mascota">
+      <div class="card-title"><div class="ibox-t">🐾</div>¿Qué leyes me protegen de las mascotas irresponsables?</div>
+      <div class="grid2" style="margin-top:10px;">
+        <div class="hl hl-t"><strong>Ley 1801 de 2016</strong> — Art. 124: obliga al dueño a recoger siempre los excrementos en espacio público o áreas comunes. No hacerlo genera multa.</div>
+        <div class="hl hl-t"><strong>Ley 2054 de 2020</strong> — Modifica la Ley 1801 reforzando la tenencia responsable y las consecuencias de abandonar o descuidar a las mascotas.</div>
+      </div>
+      <div class="hl hl-v"><strong>Ley 746 de 2002</strong> — Para razas potencialmente peligrosas: obliga a traílla, bozal y póliza de responsabilidad civil. Sin estas, el dueño es sancionado.</div>
+    </div>
+
+  </div><!-- /inicio -->
+
+  <!-- ======= RUIDO — LA LEY ======= -->
+  <div class="panel" id="panel-ruido-ley">
+
+    <div class="card ruido">
+      <div class="card-title"><div class="ibox-r">📖</div>¿Qué dice la ley exactamente?</div>
+      <p>El <strong>Art. 33 de la Ley 1801 de 2016</strong> establece que es una infracción a la convivencia:</p>
+      <div class="hl hl-c">
+        "Perturbar o permitir que se afecte el sosiego con: sonidos o ruidos en actividades, fiestas, reuniones o eventos similares que afecten la convivencia del vecindario, cuando generen molestia por su impacto auditivo."
+      </div>
+      <p style="margin-top:10px;">La <strong>Ley 2450 de 2025</strong> (Ley Antiruido) amplía esto con:</p>
+      <ul style="margin-top:6px;">
+        <li>Límites exactos en <strong>decibeles</strong> por tipo de zona (residencial, comercial, industrial) y horario.</li>
+        <li>Autorización a autoridades para hacer <strong>mediciones en tiempo real</strong>.</li>
+        <li>Posibilidad de <strong>suspensión inmediata</strong> de la actividad y multas en el acto.</li>
+        <li>Obliga a los municipios a crear <strong>zonas de mitigación acústica</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="card ruido">
+      <div class="card-title"><div class="ibox-r">🕐</div>Horarios y límites clave</div>
+      <table class="tabla r">
+        <thead><tr><th>Horario</th><th>Período</th><th>Tolerancia legal</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Diurno</strong></td><td>7:01 am – 9:00 pm</td><td>Mayor tolerancia. Ruido moderado permitido.</td></tr>
+          <tr><td><strong>Nocturno</strong></td><td>9:01 pm – 7:00 am</td><td>Restricción máxima. Cualquier ruido molesto es sancionable.</td></tr>
+          <tr><td><strong>Obras privadas</strong></td><td>Lun–Vie 7am–6pm / Sáb 8am–2pm</td><td>Prohibidas domingos y festivos.</td></tr>
+        </tbody>
+      </table>
+      <div class="hl hl-r" style="margin-top:12px;">
+        🚨 En horario nocturno (después de las 9pm) la ley es mucho más estricta. El ruido nocturno no tiene que superar ningún umbral técnico para ser sancionable — basta con que cause molestia comprobable al vecindario.
+      </div>
+    </div>
+
+    <div class="card ruido">
+      <div class="card-title"><div class="ibox-r">💰</div>Sanciones por ruido excesivo 2026</div>
+      <table class="tabla r">
+        <thead><tr><th>Infracción</th><th>Sanción</th><th>Valor aprox. 2026</th></tr></thead>
+        <tbody>
+          <tr><td>Ruido que perturba la convivencia (Art. 33)</td><td>Multa tipo 3 = 10 SMDLV</td><td><strong>~$583.640</strong></td></tr>
+          <tr><td>Reincidencia o resistencia al agente</td><td>Multa mayor + cobro coactivo</td><td>Escala según gravedad</td></tr>
+          <tr><td>En propiedad horizontal</td><td>Hasta 2× la cuota de administración</td><td>Según conjunto</td></tr>
+          <tr><td>Decomiso temporal del equipo</td><td>Policía puede apagarlo en el acto</td><td>Sin costo adicional</td></tr>
+          <tr><td>Ruido muy grave (Ley 2450/2025)</td><td>Hasta $20 millones (nivel máximo)</td><td>Para infractores reincidentes</td></tr>
+        </tbody>
+      </table>
+      <div class="hl hl-am">
+        ⚠️ <strong>¿Quién sanciona según la fuente del ruido?</strong> Vecino particular → <strong>Policía</strong>. Bar, discoteca, local → <strong>Secretaría de Gobierno</strong>. Vehículo → <strong>Secretaría de Movilidad</strong>. Empresa, iglesia, taller → <strong>Autoridad Ambiental o Área Metropolitana</strong>.
+      </div>
+    </div>
+
+  </div><!-- /ruido-ley -->
+
+  <!-- ======= RUIDO — PASOS ======= -->
+  <div class="panel" id="panel-ruido-pasos">
+
+    <div class="card ruido">
+      <div class="card-title"><div class="ibox-r">📋</div>¿Qué hacer ante un vecino ruidoso? Guía paso a paso</div>
+    </div>
+
+    <div class="paso ruido">
+      <div class="pnum-r">1</div>
+      <div class="pcont">
+        <h3>Habla directamente con el vecino (primer paso siempre)</h3>
+        <p>Antes de acudir a la Policía, intenta hablar con tu vecino de forma tranquila y respetuosa. En muchos casos la persona no es consciente del impacto que causa. Este paso también es valorado por las autoridades si el caso escala.</p>
+      </div>
+    </div>
+
+    <div class="paso ruido">
+      <div class="pnum-r">2</div>
+      <div class="pcont">
+        <h3>Si vives en conjunto: Comité de Convivencia o Administración</h3>
+        <p>En edificios o conjuntos residenciales, presenta la queja por escrito al <strong>Comité de Convivencia</strong> o a la administración. Ellos pueden citar al infractor a audiencia y sancionarlo según el manual de convivencia.</p>
+      </div>
+    </div>
+
+    <div class="paso ruido">
+      <div class="pnum-r">3</div>
+      <div class="pcont">
+        <h3>Si vives en casa: Junta de Acción Comunal</h3>
+        <p>Sin propiedad horizontal, acude a la <strong>Junta de Acción Comunal (JAC)</strong> de tu barrio para mediar el conflicto. No tienen poder sancionatorio pero sí de conciliación.</p>
+      </div>
+    </div>
+
+    <div class="paso ruido">
+      <div class="pnum-r">4</div>
+      <div class="pcont">
+        <h3>Llama a la Policía — Línea 123</h3>
+        <p>Si el ruido persiste, llama al <strong>123</strong> o acude al cuadrante de Policía. Los agentes pueden presentarse, verificar el ruido, pedir que lo bajen y, si el infractor se niega, <strong>imponer comparendo y apagar el equipo en el acto</strong>. Es importante que llames mientras el ruido está ocurriendo.</p>
+      </div>
+    </div>
+
+    <div class="paso ruido">
+      <div class="pnum-r">5</div>
+      <div class="pcont">
+        <h3>Documenta todo</h3>
+        <p>Graba videos o audios con tu celular mostrando el ruido y la hora. Guarda mensajes con el vecino, las quejas presentadas y las respuestas recibidas. Esta documentación es clave si el caso llega a un inspector de Policía.</p>
+      </div>
+    </div>
+
+    <div class="paso ruido">
+      <div class="pnum-r">6</div>
+      <div class="pcont">
+        <h3>Inspector de Policía / Proceso verbal inmediato</h3>
+        <p>Si el problema es reiterado, presenta una <strong>queja formal ante el Inspector de Policía</strong> de tu municipio. Puede citar al infractor, ordenar medición de decibeles e imponer sanciones mayores. También puedes solicitar que se adelante un <strong>proceso verbal inmediato</strong>.</p>
+      </div>
+    </div>
+
+    <div class="paso ruido">
+      <div class="pnum-r">7</div>
+      <div class="pcont">
+        <h3>Derecho de petición + Tutela como último recurso</h3>
+        <p>Si las autoridades no actúan, presenta un <strong>Derecho de Petición</strong> a la Secretaría de Gobierno o al Inspector de Policía exigiendo acción. Si ignoran tu petición, interpón <strong>Tutela</strong> por vulneración al derecho a la tranquilidad, salud e intimidad.</p>
+      </div>
+    </div>
+
+    <div class="hl hl-v" style="margin-top:6px;">
+      ✅ <strong>Tip clave:</strong> Llama al 123 <em>mientras</em> ocurre el ruido, no al día siguiente. Si los agentes no escuchan el ruido en el momento, es mucho más difícil imponer la sanción de inmediato.
+    </div>
+
+  </div><!-- /ruido-pasos -->
+
+  <!-- ======= MASCOTAS — LA LEY ======= -->
+  <div class="panel" id="panel-mascota-ley">
+
+    <div class="card mascota">
+      <div class="card-title"><div class="ibox-t">📖</div>¿Qué dice la ley sobre excrementos en andenes y paredes?</div>
+      <p>El <strong>Art. 124 de la Ley 1801 de 2016</strong> establece como comportamiento que pone en riesgo la convivencia:</p>
+      <div class="hl hl-t">
+        "Omitir la recogida de los excrementos de los animales, por parte de sus tenedores o propietarios; o dejarlos abandonados después de recogidos, cuando ello ocurra en el espacio público o en áreas comunes."
+      </div>
+      <p style="margin-top:10px;">Esto aplica a <strong>andenes, parques, zonas verdes, corredores peatonales y paredes</strong> — cualquier espacio público o de uso común. No importa si fue el perro o el gato del vecino: si el dueño lo presenció y no recogió, es infracción.</p>
+    </div>
+
+    <div class="card mascota">
+      <div class="card-title"><div class="ibox-t">💰</div>Sanciones por no recoger excrementos 2026</div>
+      <table class="tabla t">
+        <thead><tr><th>Infracción</th><th>Sanción</th><th>Valor aprox. 2026</th></tr></thead>
+        <tbody>
+          <tr><td><strong>No recoger excrementos</strong> en espacio público o área común</td><td>Multa tipo 1 = 4 SMDLV</td><td><strong>~$233.456</strong></td></tr>
+          <tr><td>Deambular animal sin traílla (perros)</td><td>Multa + retención del animal</td><td>Según infracción</td></tr>
+          <tr><td>Perro potencialmente peligroso sin bozal/traílla</td><td>Multa tipo 2 = 8 SMDLV</td><td><strong>~$466.912</strong></td></tr>
+          <tr><td>Sin póliza de responsabilidad civil (raza peligrosa)</td><td>Multa tipo 4 = 32 SMDLV</td><td><strong>~$1.867.648</strong></td></tr>
+          <tr><td>Animal que ataca a otra mascota (raza peligrosa)</td><td>Multa + pago de daños</td><td>Variable</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card mascota">
+      <div class="card-title"><div class="ibox-t">📌</div>Obligaciones del dueño de mascota en espacio público</div>
+      <ul>
+        <li><strong>Recoger siempre</strong> los excrementos de su mascota, sin excepción. En espacio público, andenes, parques, zonas comunes.</li>
+        <li>Los <strong>perros deben ir con traílla</strong> siempre en espacio público y zonas comunes.</li>
+        <li>Los <strong>perros de razas potencialmente peligrosas</strong> además deben llevar <strong>bozal</strong> y el dueño debe tener <strong>póliza de responsabilidad civil</strong> y registro municipal.</li>
+        <li><strong>No permitir</strong> que la mascota ensucie paredes, puertas o fachadas de viviendas ajenas.</li>
+        <li>No dejar que la mascota defique o orine frente a la puerta de otra vivienda sin limpiar.</li>
+      </ul>
+      <div class="hl hl-r">
+        🚨 <strong>Razas potencialmente peligrosas (Art. 126 Ley 1801):</strong> American Staffordshire Terrier, Bullmastiff, Dóberman, Dogo Argentino, Dogo de Burdeos, Fila Brasileiro, Mastín Napolitano, Bull Terrier, Pit Bull Terrier, De Presa Canario, Rottweiler, Staffordshire Terrier, Tosa Japonés y sus cruces.
+      </div>
+    </div>
+
+    <div class="card mascota">
+      <div class="card-title"><div class="ibox-t">🏢</div>¿Pueden prohibir mascotas en zonas comunes del edificio?</div>
+      <p>Según la <strong>Ley 2054 de 2020</strong> que modifica el Art. 117 de la Ley 1801:</p>
+      <div class="hl hl-t">
+        ✅ <strong>NO se puede prohibir</strong> el tránsito y permanencia de animales domésticos en zonas comunes de propiedades horizontales. Los reglamentos de copropiedad que lo prohíban son inaplicables.
+      </div>
+      <div class="hl hl-am">
+        ⚠️ Sin embargo, el conjunto SÍ puede reglamentar condiciones de uso: rutas específicas, uso obligatorio de traílla, limpieza inmediata de excrementos, horarios de uso de zonas verdes para mascotas.
+      </div>
+    </div>
+
+  </div><!-- /mascota-ley -->
+
+  <!-- ======= MASCOTAS — PASOS ======= -->
+  <div class="panel" id="panel-mascota-pasos">
+
+    <div class="card mascota">
+      <div class="card-title"><div class="ibox-t">📋</div>¿Cómo denunciar al vecino que no recoge? Paso a paso</div>
+    </div>
+
+    <div class="paso mascota">
+      <div class="pnum-t">1</div>
+      <div class="pcont">
+        <h3>Documenta con foto o video EN EL MOMENTO</h3>
+        <p>La prueba más efectiva es capturar el momento en que el dueño deja los excrementos sin recoger, o el instante en que la mascota los deposita en el andén o pared. Incluye la hora visible en la pantalla o en los metadatos de la foto.</p>
+      </div>
+    </div>
+
+    <div class="paso mascota">
+      <div class="pnum-t">2</div>
+      <div class="pcont">
+        <h3>Habla con el vecino amablemente (primera opción)</h3>
+        <p>A veces el dueño no lleva bolsa por olvido. Una conversación directa y respetuosa puede resolver el problema de raíz. Si el vecino reincide conscientemente, pasa al siguiente paso.</p>
+      </div>
+    </div>
+
+    <div class="paso mascota">
+      <div class="pnum-t">3</div>
+      <div class="pcont">
+        <h3>Si vives en conjunto: queja a la Administración</h3>
+        <p>Presenta queja escrita a la administración o al Comité de Convivencia adjuntando las fotos o videos. La administración puede citar al infractor, exigir que limpie y sancionarlo con multas según el manual de convivencia.</p>
+      </div>
+    </div>
+
+    <div class="paso mascota">
+      <div class="pnum-t">4</div>
+      <div class="pcont">
+        <h3>Llama a la Policía o al Inspector — Línea 123</h3>
+        <p>Con las pruebas documentadas (fotos, videos), llama al <strong>123</strong> o acude directamente al cuadrante. Los agentes pueden imponer el comparendo al dueño. Presenta también las evidencias del patrón de comportamiento si es reiterativo.</p>
+      </div>
+    </div>
+
+    <div class="paso mascota">
+      <div class="pnum-t">5</div>
+      <div class="pcont">
+        <h3>Inspector de Policía para casos reiterativos</h3>
+        <p>Si el problema persiste y la Policía no actúa de forma efectiva, presenta queja ante el <strong>Inspector de Policía</strong> de tu municipio con todas las pruebas acumuladas. El Inspector puede abrir proceso verbal y sancionar al infractor con la multa correspondiente.</p>
+      </div>
+    </div>
+
+    <div class="paso mascota">
+      <div class="pnum-t">6</div>
+      <div class="pcont">
+        <h3>Secretaría de Salud o Autoridad Ambiental</h3>
+        <p>Si los excrementos acumulados representan un riesgo de salud pública (proliferación de moscas, olores intensos, riesgo sanitario en el barrio), también puedes quejarte ante la <strong>Secretaría de Salud Municipal</strong> o la Corporación Autónoma Regional.</p>
+      </div>
+    </div>
+
+    <div class="hl hl-v" style="margin-top:6px;">
+      💡 <strong>Consejo práctico:</strong> Instala una cámara de seguridad (doorbell camera) en la fachada de tu casa. Las grabaciones son evidencia irrefutable ante la Policía e Inspectores. Varias cámaras accesibles cuestan menos de $100.000.
+    </div>
+
+    <div class="hl hl-t" style="margin-top:8px;">
+      📍 <strong>Sobre orines en paredes y fachadas:</strong> Aunque no hay norma específica que prohíba que un animal orine en una pared pública, si el dueño lo permite de forma sistemática afectando la salubridad e higiene del barrio, aplica la norma general del Art. 124 sobre comportamientos que ponen en riesgo la convivencia. La evidencia fotográfica del patrón es clave.
+    </div>
+
+  </div><!-- /mascota-pasos -->
+
+  <!-- ======= FAQ ======= -->
+  <div class="panel" id="panel-faq">
+
+    <div class="sdiv">
+      <div class="sdiv-line coral"></div>
+      <div class="sdiv-label coral">🔊 Preguntas sobre Ruido</div>
+      <div class="sdiv-line r coral"></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head r" onclick="toggleAcc(this)">¿La Policía puede apagar la música de mi vecino en el acto? <span class="arr-r">▼</span></button>
+      <div class="acc-body r">
+        <p><strong>Sí.</strong> El Art. 33 de la Ley 1801 faculta a la Policía para disolver la reunión o actividad que genera el ruido y desactivar temporalmente la fuente sonora si el infractor se niega a hacerlo. Esto ocurre en el mismo momento de la intervención.</p>
+        <p>Por eso es tan importante llamar al 123 <strong>mientras el ruido está ocurriendo</strong>. Si la Policía llega y ya está en silencio, solo pueden levantar un informe preventivo.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head r" onclick="toggleAcc(this)">¿Puedo grabar el ruido como prueba? ¿Es válido legalmente? <span class="arr-r">▼</span></button>
+      <div class="acc-body r">
+        <p><strong>Sí.</strong> Las grabaciones de audio y video desde tu propio hogar o desde el espacio público son válidas como prueba. No necesitas autorización para grabar en tu propio espacio o en espacio público.</p>
+        <p>Asegúrate de que la grabación muestre: la fecha y hora (configura tu celular para que aparezca), el origen del sonido y que sea claramente molesto. Las apps de medición de decibeles también pueden ser útiles como referencia.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head r" onclick="toggleAcc(this)">¿Hay un límite de decibeles para casas residenciales? <span class="arr-r">▼</span></button>
+      <div class="acc-body r">
+        <p>Sí. La <strong>Resolución 0627 del Ministerio de Ambiente</strong> establece los niveles máximos de ruido ambiental. Para zonas residenciales:</p>
+        <ul>
+          <li><strong>Diurno (7am–9pm):</strong> máximo 65 dB(A)</li>
+          <li><strong>Nocturno (9pm–7am):</strong> máximo 55 dB(A)</li>
+        </ul>
+        <p>La nueva Ley 2450 de 2025 refuerza estos límites y autoriza mediciones en tiempo real. Sin embargo, en la práctica la Policía no siempre tiene sonómetro, por lo que también aplica el criterio de "molestia comprobable" para sancionar.</p>
+      </div>
+    </div>
+
+    <div class="sdiv" style="margin-top:20px;">
+      <div class="sdiv-line teal"></div>
+      <div class="sdiv-label teal">🐾 Preguntas sobre Mascotas</div>
+      <div class="sdiv-line r teal" style="background:linear-gradient(90deg,transparent,rgba(13,148,136,.5))"></div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head t" onclick="toggleAcc(this)">¿Qué puedo hacer si el gato del vecino orina en la puerta de mi casa todos los días? <span class="arr-t">▼</span></button>
+      <div class="acc-body t">
+        <p>Esta situación es más compleja que los excrementos de perro porque los gatos suelen deambular con mayor libertad. Sin embargo, tienes varias opciones:</p>
+        <ul>
+          <li>Si puedes identificar al dueño: habla con él primero, luego presenta queja ante la administración del conjunto o la JAC.</li>
+          <li>Si es un gato callejero: contacta a la Secretaría de Salud o al Centro de Bienestar Animal del municipio.</li>
+          <li>Usa disuasores naturales en tu fachada: olor a naranja, vinagre o café molido aleja a los gatos sin hacerles daño.</li>
+          <li>Si el dueño conocido reitera y no actúa: queja ante Inspector de Policía por Art. 124 Ley 1801 (comportamiento que afecta salubridad y convivencia).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head t" onclick="toggleAcc(this)">¿El conjunto puede prohibirme tener perro en el apartamento? <span class="arr-t">▼</span></button>
+      <div class="acc-body t">
+        <p><strong>No.</strong> Desde la Ley 2054 de 2020 que modificó el Art. 117 de la Ley 1801, ningún reglamento de propiedad horizontal puede prohibir la tenencia de animales domésticos ni su tránsito por zonas comunes.</p>
+        <p>Si el conjunto tiene en su manual de convivencia una norma prohibiendo mascotas, esa norma es <strong>inaplicable</strong>. El administrador debe actualizar el manual a la normativa vigente. Puedes exigirlo mediante derecho de petición a la administración.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head t" onclick="toggleAcc(this)">¿Tengo que llevar bolsa siempre aunque mi perro no haya hecho nada? <span class="arr-t">▼</span></button>
+      <div class="acc-body t">
+        <p>La ley no exige explícitamente llevar bolsa, pero sí obliga a <strong>recoger los excrementos cuando ocurran</strong>. Llevar bolsa siempre es la práctica de tenencia responsable recomendada, ya que si tu perro defeca y no tienes bolsa, ya incurriste en la infracción del Art. 124.</p>
+        <p>Algunos municipios como Bogotá y Medellín han reforzado campañas de concienciación y dispuesto dispensadores de bolsas en parques. Aprovéchalos.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head t" onclick="toggleAcc(this)">¿Puede la Policía llevarse mi perro si no recojo el excremento? <span class="arr-t">▼</span></button>
+      <div class="acc-body t">
+        <p>Por la infracción de no recoger excrementos, la sanción principal es una <strong>multa económica</strong>, no el decomiso del animal. El animal solo puede ser retenido en casos más graves como: abandono, maltrato, riesgo para la comunidad, o si se trata de una raza potencialmente peligrosa que ataca a alguien.</p>
+        <p>Si el animal es retenido, el dueño tiene <strong>30 días calendario</strong> para reclamarlo. Si no lo hace, puede ser declarado en abandono y dado en adopción.</p>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>⚠️ Aviso legal:</strong> App informativa basada en Ley 1801/2016, Ley 2054/2020, Ley 2450/2025, Ley 746/2002 y Res. 0627 Ministerio de Ambiente. Valores de multas calculados con SMDLV 2026 (~$58.364). Para situaciones complejas, consulta un abogado o acude a la Personería o Defensoría del Pueblo de tu municipio.
+    </div>
+
+  </div><!-- /faq -->
+
+</main>
+
+<footer>
+  Desarrollada por <span>Vibras Positivas HM</span> — Derechos de Autor Reservados
+</footer>
+
+<script>
+// RELOJ
+function updateClock() {
+  const col = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Bogota' }));
+  const dias  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  document.getElementById('reloj-txt').textContent =
+    `🇨🇴 ${dias[col.getDay()]} ${col.getDate()} ${meses[col.getMonth()]} ${col.getFullYear()} — ` +
+    `${String(col.getHours()).padStart(2,'0')}:${String(col.getMinutes()).padStart(2,'0')}:${String(col.getSeconds()).padStart(2,'0')}`;
+}
+updateClock(); setInterval(updateClock, 1000);
+
+// TABS
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ACCORDION
+function toggleAcc(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.acc-head').forEach(b => {
+    b.classList.remove('open');
+    b.nextElementSibling.style.display = 'none';
+  });
+  if (!isOpen) { btn.classList.add('open'); body.style.display = 'block'; }
+}
+</script>
+</body>
+</html>
